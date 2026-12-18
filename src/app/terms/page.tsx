@@ -1,110 +1,79 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { LegalPage, LegalSection, LegalContact } from "@/components/ui/LegalPage";
 
 export const metadata: Metadata = {
   title: "Terms of Service | SwiftAIApps",
-  description: "SwiftAIApps terms of service — the terms governing use of our website and services.",
+  description: "SwiftAIApps terms of service — the terms governing use of our website, subscriptions, and services.",
 };
 
 export default function TermsPage() {
   return (
-    <div className="min-h-screen bg-[#0A0A0A] text-[#e5e2e1]">
-      {/* Simple nav */}
-      <header className="border-b border-white/[0.06] py-4 px-6">
-        <div className="max-w-[1280px] mx-auto">
-          <Link href="/" className="text-xl font-extrabold grad-text">SwiftAIApps</Link>
-        </div>
-      </header>
+    <LegalPage title="Terms of Service">
+      <LegalSection title="1. Acceptance of Terms">
+        <p>By accessing or using the SwiftAIApps website (<strong>swiftaiapps.com</strong>), clicking “I agree,” creating an account, connecting a third-party system (such as a POS or phone line), or subscribing to any SwiftAIApps platform or service (collectively, the “<strong>Service</strong>”), you (“<strong>Customer</strong>” or “<strong>you</strong>”) agree to be bound by these Terms of Service (“<strong>Terms</strong>”) and our <Link href="/pricing-terms">Pricing &amp; Billing Terms</Link> and <Link href="/privacy">Privacy Policy</Link>. If you are accepting on behalf of a company or restaurant group, you represent that you have authority to bind that entity.</p>
+      </LegalSection>
 
-      <main className="max-w-3xl mx-auto px-6 py-16">
-        <p className="font-mono text-xs text-[#8c909f] uppercase tracking-widest mb-4">Legal</p>
-        <h1 className="text-4xl font-extrabold tracking-tight mb-2">Terms of Service</h1>
-        <p className="text-[#8c909f] text-sm mb-12">Last updated: June 2026</p>
+      <LegalSection title="2. Services & Nature of Subscription">
+        <p>2.1 <strong>SaaS Subscription Platform (Primary).</strong> SwiftAIApps offers pre-built, multi-tenant, subscription-based software-as-a-service (“SaaS”) products, including Restaurant AI (Voice AI phone ordering, SMS/WhatsApp messaging, guest concierge, inventory insights), the BI Portal, and related APIs and dashboards.</p>
+        <p>2.2 <strong>No Custom Development / No Work-for-Hire.</strong> Any onboarding, menu ingestion, brand-voice tuning, POS connection, or workflow configuration provided as part of a subscription is standard Service delivery and <strong>does not constitute custom software development or “work made for hire.”</strong></p>
+        <p>2.3 <strong>Custom Engineering Engagements (Where Applicable).</strong> Separate bespoke AI engineering services (such as custom enterprise copilots, RAG systems, or consulting) are governed only by a separately executed Statement of Work (“SOW”) or project agreement signed by both parties.</p>
+        <p>2.4 <strong>Order Forms &amp; Online Subscriptions.</strong> Your selected plan, monthly fee, included credits/minutes, overage rates, and location limits are specified at online checkout, on our <Link href="/pricing-terms">Pricing &amp; Billing Terms</Link>, or in an executed Order Form. If a signed Order Form conflicts with these Terms, the Order Form controls for that subscription.</p>
+      </LegalSection>
 
-        <div className="prose prose-invert max-w-none space-y-10 text-[#c2c6d6] leading-relaxed">
+      <LegalSection title="3. Website & Acceptable Use">
+        <p>You may use the website and Service for lawful purposes only. You agree not to:</p>
+        <ul>
+          <li>Violate any applicable local, national, or international laws or regulations;</li>
+          <li>Attempt to gain unauthorized access to any part of the Service, infrastructure, prompts, or underlying models;</li>
+          <li>Reverse engineer, scrape, resell, or copy the Service to build a competing product;</li>
+          <li>Transmit unsolicited or unauthorized advertising, spam, or unlawful calls/messages;</li>
+          <li>Restrict or inhibit anyone else’s use or enjoyment of the website or Service.</li>
+        </ul>
+      </LegalSection>
 
-          <section>
-            <h2 className="text-xl font-bold text-[#e5e2e1] mb-3">1. Acceptance of Terms</h2>
-            <p>By accessing or using the SwiftAIApps website (<strong className="text-[#e5e2e1]">swiftaiapps.com</strong>) or engaging our services, you agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use our website or services.</p>
-          </section>
+      <LegalSection title="4. Intellectual Property">
+        <p>4.1 <strong>Our Intellectual Property.</strong> As between the parties, <strong>NeuroHeart AI Labs LLC</strong> retains all right, title, and interest (including all copyrights, patents, trade secrets, trademarks, and other IP rights) in and to the website, the Service, software, code, AI models, prompts, orchestration pipelines, voice workflows, BI Portal, documentation, and <strong>all improvements, modifications, fine-tuning, templates, or derivative works</strong>—even if created using feedback, menu structures, or use cases suggested by Customer.</p>
+        <p>4.2 <strong>Feedback.</strong> If you submit ideas, suggestions, or feedback regarding the Service, you grant us a perpetual, irrevocable, royalty-free right to use them without restriction or compensation.</p>
+        <p>4.3 <strong>Customer Data.</strong> Customer retains all ownership rights to its menus, pricing, branding, store locations, order records, and end-guest information (“<strong>Customer Data</strong>”). You grant us a limited, non-exclusive license to host, process, transmit, and display Customer Data solely as necessary to provide, maintain, secure, and support the Service.</p>
+      </LegalSection>
 
-          <section>
-            <h2 className="text-xl font-bold text-[#e5e2e1] mb-3">2. Services</h2>
-            <p>SwiftAIApps provides AI engineering services including, but not limited to:</p>
-            <ul className="list-disc list-inside mt-3 space-y-2 pl-2">
-              <li>Design and development of AI agents and digital workers</li>
-              <li>Enterprise copilot development and deployment</li>
-              <li>Workflow automation and business process AI systems</li>
-              <li>RAG systems, knowledge platforms, and enterprise search</li>
-              <li>Intelligent document processing systems</li>
-              <li>Custom AI web and mobile applications</li>
-              <li>AI system integration and consulting</li>
-            </ul>
-            <p className="mt-3">All service engagements are governed by individual project agreements or statements of work signed between SwiftAIApps and the client.</p>
-          </section>
+      <LegalSection title="5. Confidentiality">
+        <p>Any non-public business information, project requirements, menus, or technical details shared with SwiftAIApps during inquiry or subscription use will be treated as confidential and will not be disclosed to third parties except as necessary to deliver the Service (e.g., to authorized sub-processors) or as required by law. Formal enterprise engagements may include a separate mutual non-disclosure agreement (NDA).</p>
+      </LegalSection>
 
-          <section>
-            <h2 className="text-xl font-bold text-[#e5e2e1] mb-3">3. Website Use</h2>
-            <p>You may use this website for lawful purposes only. You agree not to:</p>
-            <ul className="list-disc list-inside mt-3 space-y-2 pl-2">
-              <li>Use the website in any way that violates applicable local, national, or international laws or regulations</li>
-              <li>Attempt to gain unauthorized access to any part of the website or its infrastructure</li>
-              <li>Transmit unsolicited or unauthorized advertising or promotional material</li>
-              <li>Engage in any conduct that restricts or inhibits anyone&rsquo;s use or enjoyment of the website</li>
-            </ul>
-          </section>
+      <LegalSection title="6. AI Output Disclaimers & Hospitality Responsibilities">
+        <p>6.1 <strong>AI Accuracy.</strong> The Service uses proprietary and third-party artificial intelligence models to answer calls, transcribe orders, generate shift briefs, and suggest inventory or guest actions. AI outputs may occasionally contain errors, omissions, or misunderstandings (“hallucinations”).</p>
+        <p>6.2 <strong>Allergens, Pricing &amp; Order Verification.</strong> Customer is solely responsible for verifying the accuracy of synced menus, prices, taxes, operating hours, <strong>food allergen/dietary information</strong>, and promotional offers. <strong>The Service is not a substitute for human oversight regarding food allergies, dietary restrictions, or health/safety compliance.</strong></p>
+        <p>6.3 <strong>Call Recording &amp; Messaging Consent (TCPA / State Laws).</strong> Where Voice AI records or transcribes calls, or sends automated SMS/WhatsApp follow-ups and marketing messages, <strong>Customer is solely responsible for ensuring required end-guest disclosures and opt-in consents</strong> (including all-party call-recording announcements and TCPA/CTIA SMS opt-out compliance).</p>
+      </LegalSection>
 
-          <section>
-            <h2 className="text-xl font-bold text-[#e5e2e1] mb-3">4. Intellectual Property</h2>
-            <p>All content on this website — including text, graphics, logos, and code — is the property of SwiftAIApps and is protected by applicable intellectual property laws. You may not reproduce, distribute, or create derivative works from any content on this site without our express written permission.</p>
-            <p className="mt-3">Software and systems developed under client engagements are governed by the intellectual property terms specified in individual project agreements.</p>
-          </section>
+      <LegalSection title="7. Third-Party Integrations & Links">
+        <p>The Service may connect to third-party platforms (e.g., Square, Clover, delivery providers, reservation systems, Stripe, telephony carriers, and LLM/voice providers), and our website may link to third-party sites. We are not responsible for outages, rate limits, API changes, pricing changes, or data errors caused by third-party services outside our control.</p>
+      </LegalSection>
 
-          <section>
-            <h2 className="text-xl font-bold text-[#e5e2e1] mb-3">5. Confidentiality</h2>
-            <p>Any business information, project requirements, or technical details you share with SwiftAIApps during inquiry or engagement will be treated as confidential. We do not disclose client information to third parties except as required to deliver contracted services or as required by law. Formal engagements include a mutual non-disclosure agreement.</p>
-          </section>
+      <LegalSection title="8. Data Export & Termination">
+        <p>Upon cancellation or termination, Customer may export its available Customer Data (such as order logs and guest lists) in standard format for <strong>30 days</strong> following the effective termination date. After 30 days, we may delete Customer Data from active production systems in accordance with our data retention schedule and applicable law.</p>
+      </LegalSection>
 
-          <section>
-            <h2 className="text-xl font-bold text-[#e5e2e1] mb-3">6. Disclaimers</h2>
-            <p>This website and its content are provided on an &ldquo;as is&rdquo; basis without warranties of any kind, either express or implied. SwiftAIApps does not warrant that the website will be uninterrupted, error-free, or free of viruses or other harmful components.</p>
-            <p className="mt-3">AI systems developed by SwiftAIApps are subject to the limitations inherent in current AI technology. Performance representations are made in good faith and are subject to the specific terms of individual project agreements.</p>
-          </section>
+      <LegalSection title="9. Disclaimers & Limitation of Liability">
+        <p>9.1 <strong>As-Is.</strong> Except as expressly stated in a signed Enterprise SLA, the website and Service are provided <strong>“AS IS” and “AS AVAILABLE”</strong> without warranties of any kind, express or implied, including merchantability, fitness for a particular purpose, or uninterrupted/error-free operation.</p>
+        <p>9.2 <strong>Exclusion of Damages.</strong> To the maximum extent permitted by law, neither party will be liable for any indirect, incidental, special, consequential, or punitive damages, including lost profits, lost orders, or reputational harm.</p>
+        <p>9.3 <strong>Liability Cap.</strong> Our total cumulative liability arising out of or relating to these Terms or the Service will not exceed the <strong>total fees actually paid by Customer to us in the twelve (12) months</strong> preceding the event giving rise to the claim (or $250 if no fees were paid).</p>
+      </LegalSection>
 
-          <section>
-            <h2 className="text-xl font-bold text-[#e5e2e1] mb-3">7. Limitation of Liability</h2>
-            <p>To the maximum extent permitted by law, SwiftAIApps shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising from your use of this website or our services, beyond the amount paid for the relevant service.</p>
-          </section>
+      <LegalSection title="10. Changes to Terms">
+        <p>We may modify these Terms from time to time by posting an updated version with a new “Last Updated” date. Material changes affecting active paid subscriptions will be communicated with reasonable advance notice (typically 30 days via email or dashboard notice). Continued use of the Service after changes take effect constitutes acceptance.</p>
+      </LegalSection>
 
-          <section>
-            <h2 className="text-xl font-bold text-[#e5e2e1] mb-3">8. Links to Third-Party Sites</h2>
-            <p>Our website may contain links to third-party websites. These links are provided for convenience only. SwiftAIApps has no control over the content of those sites and accepts no responsibility for them or for any loss or damage that may arise from your use of them.</p>
-          </section>
+      <LegalSection title="11. Governing Law & Dispute Resolution">
+        <p>These Terms are governed by the laws of the <strong>State of Delaware</strong>, without regard to conflict-of-laws principles. Any dispute not resolved informally within 30 days shall be resolved exclusively by <strong>binding arbitration</strong> administered by the American Arbitration Association (AAA) on an individual basis (no class actions or class arbitrations), conducted remotely or in Delaware.</p>
+      </LegalSection>
 
-          <section>
-            <h2 className="text-xl font-bold text-[#e5e2e1] mb-3">9. Changes to Terms</h2>
-            <p>We reserve the right to modify these Terms of Service at any time. Changes will be effective immediately upon posting to this page with an updated date. Your continued use of our website after changes are posted constitutes acceptance of the revised terms.</p>
-          </section>
-
-          <section>
-            <h2 className="text-xl font-bold text-[#e5e2e1] mb-3">10. Governing Law</h2>
-            <p>These terms are governed by applicable law. Any disputes arising from these terms or your use of SwiftAIApps services will be subject to the jurisdiction agreed upon in individual project agreements.</p>
-          </section>
-
-          <section>
-            <h2 className="text-xl font-bold text-[#e5e2e1] mb-3">11. Contact</h2>
-            <p>For questions about these Terms of Service, contact us at:<br/>
-            <a href="mailto:ai@swiftaiapps.com" className="text-[#adc6ff] hover:underline">ai@swiftaiapps.com</a></p>
-          </section>
-
-        </div>
-
-        <div className="mt-16 pt-8 border-t border-white/[0.06]">
-          <Link href="/" className="text-sm text-[#8c909f] hover:text-[#4cd7f6] transition-colors font-mono">
-            ← Back to Home
-          </Link>
-        </div>
-      </main>
-    </div>
+      <LegalSection title="12. Contact">
+        <p>For questions about these Terms of Service, contact us at:</p>
+        <LegalContact />
+      </LegalSection>
+    </LegalPage>
   );
 }
