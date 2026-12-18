@@ -60,7 +60,7 @@ const processSteps = [
   ["Act on insight", "Automated guest service and clear recommendations for every role.", "/images/restaurant-process/act-on-insight.jpg", "Restaurant insights turned into action"],
 ];
 
-// Core features are shared; tiers differ by hours covered, languages, monthly credits and (24/7) WhatsApp.
+// Core features are shared; tiers differ by hours covered, languages, monthly credits, WhatsApp, AI video ads, CRM and (24/7) the promotion bot.
 // CTAs go to the discovery call and "Buy credits" opens an email until the payment portal is
 // connected; swap both hrefs (BUY_CREDITS_HREF, DISCOVERY_CALL_URL) then.
 const BUY_CREDITS_HREF = `${CONTACT_MAILTO}?subject=${encodeURIComponent("Buy credits")}`;
@@ -95,7 +95,7 @@ const plans = [
     credits: "3,000 credits / month",
     cta: "Start with Extended Hours",
     popular: false,
-    extras: [] as string[],
+    extras: ["WhatsApp ordering", "1 AI video ad per week", "Customer management (CRM)"],
   },
   {
     name: "24/7",
@@ -106,7 +106,12 @@ const plans = [
     credits: "6,000 credits / month",
     cta: "Start with 24/7",
     popular: false,
-    extras: ["WhatsApp ordering"],
+    extras: [
+      "WhatsApp ordering",
+      "2 AI video ads per week",
+      "Customer management (CRM)",
+      "Agentic social media promotion bot (to be deployed)",
+    ],
   },
 ];
 
