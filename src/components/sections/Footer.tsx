@@ -4,6 +4,7 @@ import Image from "next/image";
 const links = [
   { label: "Privacy Policy", href: "/privacy" },
   { label: "Terms of Service", href: "/terms" },
+  { label: "Pricing & Billing Terms", href: "/pricing-terms" },
   { label: "Contact", href: "mailto:ai@swiftaiapps.com" },
   { label: "LinkedIn", href: "https://www.linkedin.com/company/101817668/", external: true },
 ];

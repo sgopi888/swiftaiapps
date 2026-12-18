@@ -28,6 +28,7 @@ const restaurantNavLinks = [
   { label: "Platform", href: "#platform" },
   { label: "Use Cases", href: "#use-cases" },
   { label: "How It Works", href: "#how-it-works" },
+  { label: "Pricing", href: "#pricing" },
   { label: "Results", href: "#results" },
 ];
 
