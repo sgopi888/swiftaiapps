@@ -60,51 +60,61 @@ const processSteps = [
   ["Act on insight", "Automated guest service and clear recommendations for every role.", "/images/restaurant-process/act-on-insight.jpg", "Restaurant insights turned into action"],
 ];
 
-// Starter/Pro CTAs go to the discovery call until Stripe checkout is connected; swap `href` then.
+// Core features are shared; tiers differ by hours covered, languages, monthly credits and (24/7) WhatsApp.
+// CTAs go to the discovery call and "Buy credits" opens an email until the payment portal is
+// connected; swap both hrefs (BUY_CREDITS_HREF, DISCOVERY_CALL_URL) then.
+const BUY_CREDITS_HREF = `${CONTACT_MAILTO}?subject=${encodeURIComponent("Buy credits")}`;
+const planFeatures = [
+  "Voice AI phone ordering",
+  "Live menu pricing during the call",
+  "Returning-caller recognition",
+  "Order capture: name, phone, items, total, notes",
+  "Manager callback requests for cakes & catering",
+  "Staff dashboard with call transcripts",
+  "Automatic kitchen ticket printing",
+];
+
 const plans = [
   {
-    name: "Starter",
-    bestFor: "Independent restaurants getting started with AI ordering & guest chat",
-    price: "$295",
-    credits: "500 credits / month",
-    overage: "Add credit packs anytime (auto-pauses at 0 unless overage is enabled)",
-    features: ["AI Guest Concierge (SMS & WhatsApp)", "Menu Q&A & dietary assistance", "Automated order capture", "Basic POS sync (Square / Clover)", "Real-time transcript log", "Email support"],
-    terms: "Month-to-month · Cancel anytime",
-    cta: "Start with Starter",
-    href: DISCOVERY_CALL_URL,
-    popular: false,
-  },
-  {
-    name: "Pro",
-    bestFor: "Growing restaurants running full 24/7 Voice AI + operations",
+    name: "Peak Hours",
+    bestFor: "AI answers your phones through your busiest hours",
     price: "$495",
+    coverage: "Peak-hour coverage",
+    languages: "2 languages",
     credits: "1,000 credits / month",
-    overage: "Add credit packs anytime (or discounted auto top-up)",
-    features: ["Everything in Starter, plus:", "24/7 Voice AI phone ordering", "Simultaneous call handling (no hold times)", "AI shift briefs & inventory alerts", "Guest intelligence & automated follow-ups", "BI Portal & performance command center", "Priority phone & email support"],
-    terms: "Month-to-month · Cancel anytime",
-    cta: "Start with Pro",
-    href: DISCOVERY_CALL_URL,
+    cta: "Start with Peak Hours",
     popular: true,
+    extras: [] as string[],
   },
   {
-    name: "Enterprise",
-    bestFor: "Multi-location groups & franchises",
-    price: "Custom",
-    credits: "Custom / Unlimited credits",
-    overage: "Custom volume rate",
-    features: ["Everything in Pro, plus:", "Multi-location command center", "Custom POS & ERP integrations", "Dedicated account manager", "Custom SLA guarantees", "White-glove onboarding & tuning"],
-    terms: "Custom Order Form",
-    cta: "Contact Sales",
-    href: CONTACT_MAILTO,
+    name: "Extended Hours",
+    bestFor: "More hours open, so more guests are answered",
+    price: "$1,000",
+    coverage: "Extended-hour coverage",
+    languages: "4 languages",
+    credits: "3,000 credits / month",
+    cta: "Start with Extended Hours",
     popular: false,
+    extras: [] as string[],
+  },
+  {
+    name: "24/7",
+    bestFor: "Every call answered, any time of day",
+    price: "$1,500",
+    coverage: "24/7 coverage",
+    languages: "6 languages",
+    credits: "6,000 credits / month",
+    cta: "Start with 24/7",
+    popular: false,
+    extras: ["WhatsApp ordering"],
   },
 ];
 
 const creditRules = [
-  ["Credits deduct as you use", "Every AI action draws from your monthly balance (e.g., Voice AI minutes, automated SMS/WhatsApp conversations, and BI/shift-brief generations)."],
-  ["Real-time balance tracking", "View remaining credits anytime inside your SwiftAIApps dashboard with automated alerts at 80% and 100% usage."],
-  ["No surprise bills", "Unused credits reset at the start of each billing cycle. When your balance hits 0, you can either top up with an extra credit pack or pause automated AI handling until your next cycle."],
-  ["Month-to-month flexibility", "No annual lock-in and no setup fees on Starter or Pro. Cancel anytime before your next renewal date."],
+  ["Credits deduct as you use", "Every call your AI handles draws from your monthly credit balance."],
+  ["Top up anytime", "Run out mid-month? Buy an extra credit pack. If the balance reaches 0 and you don't top up, AI handling pauses until your next cycle."],
+  ["Resets each cycle", "Unused credits reset at the start of each billing cycle and do not roll over."],
+  ["Month-to-month", "No annual lock-in. Cancel anytime before your next renewal date."],
 ];
 
 export function RestaurantLanding() {
@@ -270,8 +280,8 @@ export function RestaurantLanding() {
         <div className="max-w-[1120px] mx-auto px-6">
           <div className="text-center">
             <p className="text-xs font-mono uppercase tracking-[.2em] text-[#4cd7f6]">Pricing</p>
-            <h2 className="mt-4 text-4xl sm:text-5xl font-bold tracking-tight text-white">Simple pricing for smarter restaurants</h2>
-            <p className="mt-5 mx-auto max-w-2xl leading-7 text-[#8f95a8]">Transparent month-to-month plans. Zero commissions. Credits automatically deduct as you use AI features—upgrade or top up anytime.</p>
+            <h2 className="mt-4 text-4xl sm:text-5xl font-bold tracking-tight text-white">Plans built around your busiest hours</h2>
+            <p className="mt-5 mx-auto max-w-2xl leading-7 text-[#8f95a8]">Month-to-month plans. Same core features on every plan: choose the hours your AI covers, the languages it speaks and your monthly credits.</p>
           </div>
           <div className="mt-14 grid md:grid-cols-3 gap-5 items-stretch">
             {plans.map((plan) => (
@@ -283,26 +293,31 @@ export function RestaurantLanding() {
                 <p className="mt-2 min-h-10 text-xs leading-5 text-[#8f95a8]">{plan.bestFor}</p>
                 <p className="mt-5 flex items-end gap-1">
                   <span className="text-4xl font-extrabold text-white">{plan.price}</span>
-                  {plan.price.startsWith("$") && <span className="mb-1 text-sm text-[#8c909f]">/mo</span>}
+                  <span className="mb-1 text-sm text-[#8c909f]">/mo</span>
                 </p>
                 <p className="mt-3 text-sm font-semibold text-[#81e8ff]">{plan.credits}</p>
-                <p className="mt-1 text-xs leading-5 text-[#8c909f]">{plan.overage}</p>
+                <p className="mt-1 text-xs leading-5 text-[#8c909f]">Extra credit packs available anytime</p>
                 <ul className="mt-6 mb-7 flex flex-1 flex-col gap-2.5">
-                  {plan.features.map((f) =>
-                    f.endsWith(":") ? (
-                      <li key={f} className="text-sm font-semibold text-white">{f}</li>
-                    ) : (
-                      <li key={f} className="flex items-start gap-2 text-sm text-[#c2c6d6]"><Check size={14} className="mt-1 shrink-0 text-[#4cd7f6]" />{f}</li>
-                    )
-                  )}
+                  <li className="flex items-start gap-2 text-sm font-semibold text-white"><Clock3 size={14} className="mt-1 shrink-0 text-[#4cd7f6]" />{plan.coverage}</li>
+                  <li className="flex items-start gap-2 text-sm font-semibold text-white"><Check size={14} className="mt-1 shrink-0 text-[#4cd7f6]" />Multilingual ordering: {plan.languages}</li>
+                  {[...planFeatures, ...plan.extras].map((f) => (
+                    <li key={f} className="flex items-start gap-2 text-sm text-[#c2c6d6]"><Check size={14} className="mt-1 shrink-0 text-[#4cd7f6]" />{f}</li>
+                  ))}
                 </ul>
-                <p className="mb-4 text-center text-xs text-[#8c909f]">{plan.terms}</p>
+                <p className="mb-4 text-center text-xs text-[#8c909f]">Month-to-month · Cancel anytime</p>
                 <a
-                  href={plan.href}
-                  {...(plan.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  href={DISCOVERY_CALL_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className={`block rounded-xl py-3 text-center text-sm font-bold transition-all ${plan.popular ? "bg-gradient-to-r from-[#4d8eff] to-[#a078ff] text-[#00285d] shadow-[0_0_18px_rgba(77,142,255,0.22)] hover:scale-[1.03]" : "bg-white/[0.06] text-white hover:bg-white/[0.1]"}`}
                 >
                   {plan.cta}
+                </a>
+                <a
+                  href={BUY_CREDITS_HREF}
+                  className="mt-3 block rounded-xl border border-white/10 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-white/[0.06]"
+                >
+                  Buy credits
                 </a>
               </article>
             ))}
