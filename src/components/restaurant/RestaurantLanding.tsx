@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { CONTACT_MAILTO, DISCOVERY_CALL_URL } from "@/lib/contact";
 import { VoiceAgentDemo } from "@/components/restaurant/VoiceAgentDemo";
+import { TextReveal } from "@/components/restaurant/TextReveal";
 import { DashboardDemo } from "@/components/restaurant/DashboardDemo";
 
 const capabilities = [
@@ -125,6 +126,7 @@ const creditRules = [
 export function RestaurantLanding() {
   return (
     <>
+      <TextReveal />
       <section className="relative min-h-[820px] overflow-hidden pt-28 pb-20 flex items-center">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_25%,rgba(160,120,255,0.16),transparent_34%),radial-gradient(circle_at_18%_65%,rgba(76,215,246,0.10),transparent_32%)]" />
         <div className="absolute inset-0 opacity-[0.035] bg-[linear-gradient(rgba(255,255,255,.8)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.8)_1px,transparent_1px)] bg-[size:64px_64px]" />
