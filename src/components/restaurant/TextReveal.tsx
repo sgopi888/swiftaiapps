@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { animate, createScope, onScroll, splitText, stagger } from "animejs";
 
-/** Letter-by-letter reveal for the page's headings; text only, honours reduced motion. */
+/** Headline letter reveal plus card/paragraph rise-in for the restaurant page; skipped under reduced motion. */
 export function TextReveal({ selector = "h1, h2" }: { selector?: string }) {
   useEffect(() => {
     const scope = createScope({
@@ -34,6 +34,23 @@ export function TextReveal({ selector = "h1, h2" }: { selector?: string }) {
           ease: "out(4)",
           delay: stagger(28),
           autoplay: el.tagName === "H1" ? true : onScroll({ target: el, enter: "bottom top" }),
+        });
+      });
+
+      // Cards and intro copy: rise + fade once, staggered among siblings.
+      const groups = new Map<Element, HTMLElement[]>();
+      document.querySelectorAll<HTMLElement>("[data-reveal]").forEach((el) => {
+        const p = el.parentElement!;
+        groups.set(p, [...(groups.get(p) ?? []), el]);
+      });
+      groups.forEach((els, parent) => {
+        animate(els, {
+          opacity: { from: 0 },
+          y: { from: 24 },
+          duration: 700,
+          ease: "out(3)",
+          delay: stagger(60),
+          autoplay: onScroll({ target: parent, enter: "bottom top", repeat: false }),
         });
       });
     });
