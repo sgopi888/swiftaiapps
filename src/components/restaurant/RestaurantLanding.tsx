@@ -8,10 +8,11 @@ import {
   Clock3,
   Sparkles,
 } from "lucide-react";
-import { CONTACT_MAILTO, DISCOVERY_CALL_URL } from "@/lib/contact";
+import { DISCOVERY_CALL_URL } from "@/lib/contact";
 import { VoiceAgentDemo } from "@/components/restaurant/VoiceAgentDemo";
 import { TextReveal } from "@/components/restaurant/TextReveal";
 import { DashboardDemo } from "@/components/restaurant/DashboardDemo";
+import { RestaurantPricing } from "@/components/restaurant/RestaurantPricing";
 
 const capabilities = [
   {
@@ -59,68 +60,6 @@ const processSteps = [
   ["Connect your stack", "POS, reservations, delivery, inventory, reviews, and loyalty.", "/images/restaurant-process/connect-your-stack.jpg", "Connected restaurant technology stack"],
   ["Tune your AI", "Your menus, policies, brand voice, goals, and operating playbooks.", "/images/restaurant-process/tune-your-ai.jpg", "Restaurant AI configuration and tuning"],
   ["Act on insight", "Automated guest service and clear recommendations for every role.", "/images/restaurant-process/act-on-insight.jpg", "Restaurant insights turned into action"],
-];
-
-// Core features are shared; tiers differ by hours covered, languages, monthly credits, WhatsApp, AI video ads, CRM and (24/7) the promotion bot.
-// CTAs go to the discovery call and "Buy credits" opens an email until the payment portal is
-// connected; swap both hrefs (BUY_CREDITS_HREF, DISCOVERY_CALL_URL) then.
-const BUY_CREDITS_HREF = `${CONTACT_MAILTO}?subject=${encodeURIComponent("Buy credits")}`;
-const planFeatures = [
-  "Voice AI phone ordering",
-  "Live menu pricing during the call",
-  "Returning-caller recognition",
-  "Order capture: name, phone, items, total, notes",
-  "Manager callback requests for cakes & catering",
-  "Staff dashboard with call transcripts",
-  "Automatic kitchen ticket printing",
-];
-
-const plans = [
-  {
-    name: "Peak Hours",
-    bestFor: "AI answers your phones through your busiest hours",
-    price: "$495",
-    coverage: "Peak-hour coverage",
-    languages: "2 languages",
-    credits: "1,000 credits / month",
-    cta: "Start with Peak Hours",
-    popular: false,
-    extras: [] as string[],
-  },
-  {
-    name: "Extended Hours",
-    bestFor: "More hours open, so more guests are answered",
-    price: "$995",
-    coverage: "Extended-hour coverage",
-    languages: "4 languages",
-    credits: "3,000 credits / month",
-    cta: "Start with Extended Hours",
-    popular: true,
-    extras: ["WhatsApp ordering", "1 AI video ad per week", "Customer management (CRM)"],
-  },
-  {
-    name: "24/7",
-    bestFor: "Every call answered, any time of day",
-    price: "$1,495",
-    coverage: "24/7 coverage",
-    languages: "6 languages",
-    credits: "6,000 credits / month",
-    cta: "Start with 24/7",
-    popular: false,
-    extras: [
-      "WhatsApp ordering",
-      "2 AI video ads per week",
-      "Customer management (CRM)",
-      "Agentic social media promotion bot (to be deployed)",
-    ],
-  },
-];
-
-const creditRules = [
-  ["Credits deduct as you use", "Every call your AI handles draws from your monthly credit balance."],
-  ["Top up anytime", "Run out mid-month? Buy an extra credit pack. If the balance reaches 0 and you don't top up, AI handling pauses until your next cycle."],
-  ["Resets each cycle", "Unused credits reset at the start of each billing cycle and do not roll over."],
-  ["Month-to-month", "No annual lock-in. Cancel anytime before your next renewal date."],
 ];
 
 export function RestaurantLanding() {
@@ -288,63 +227,9 @@ export function RestaurantLanding() {
           <div className="text-center">
             <p className="text-xs font-mono uppercase tracking-[.2em] text-[#4cd7f6]">Pricing</p>
             <h2 className="mt-4 text-4xl sm:text-5xl font-bold tracking-tight text-white">Plans built around your busiest hours</h2>
-            <p data-reveal className="mt-5 mx-auto max-w-2xl leading-7 text-[#8f95a8]">Month-to-month plans. Same core features on every plan: choose the hours your AI covers, the languages it speaks and your monthly credits.</p>
+            <p data-reveal className="mt-5 mx-auto max-w-2xl leading-7 text-[#8f95a8]">Monthly or yearly plans. Same core features on every plan: choose the hours your AI covers, the languages it speaks and your monthly minutes.</p>
           </div>
-          <div className="mt-14 grid md:grid-cols-3 gap-5 items-stretch">
-            {plans.map((plan) => (
-              <article data-reveal key={plan.name} className={`glass relative flex flex-col rounded-2xl p-7 ${plan.popular ? "border-[#4d8eff]/40 shadow-[0_0_36px_rgba(77,142,255,0.14)]" : ""}`}>
-                {plan.popular && (
-                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-gradient-to-r from-[#4d8eff] to-[#a078ff] px-3 py-1 text-[10px] font-bold text-[#00285d]">Most Popular</div>
-                )}
-                <h3 className="font-mono text-xs uppercase tracking-widest text-[#8c909f]">{plan.name}</h3>
-                <p className="mt-2 min-h-10 text-xs leading-5 text-[#8f95a8]">{plan.bestFor}</p>
-                <p className="mt-5 flex items-end gap-1">
-                  <span className="text-4xl font-extrabold text-white">{plan.price}</span>
-                  <span className="mb-1 text-sm text-[#8c909f]">/mo</span>
-                </p>
-                <p className="mt-3 text-sm font-semibold text-[#81e8ff]">{plan.credits}</p>
-                <p className="mt-1 text-xs leading-5 text-[#8c909f]">Extra credit packs available anytime</p>
-                <ul className="mt-6 mb-7 flex flex-1 flex-col gap-2.5">
-                  <li className="flex items-start gap-2 text-sm font-semibold text-white"><Clock3 size={14} className="mt-1 shrink-0 text-[#4cd7f6]" />{plan.coverage}</li>
-                  <li className="flex items-start gap-2 text-sm font-semibold text-white"><Check size={14} className="mt-1 shrink-0 text-[#4cd7f6]" />Multilingual ordering: {plan.languages}</li>
-                  {[...planFeatures, ...plan.extras].map((f) => (
-                    <li key={f} className="flex items-start gap-2 text-sm text-[#c2c6d6]"><Check size={14} className="mt-1 shrink-0 text-[#4cd7f6]" />{f}</li>
-                  ))}
-                </ul>
-                <p className="mb-4 text-center text-xs text-[#8c909f]">Month-to-month · Cancel anytime</p>
-                <a
-                  href={DISCOVERY_CALL_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`block rounded-xl py-3 text-center text-sm font-bold transition-all ${plan.popular ? "bg-gradient-to-r from-[#4d8eff] to-[#a078ff] text-[#00285d] shadow-[0_0_18px_rgba(77,142,255,0.22)] hover:scale-[1.03]" : "bg-white/[0.06] text-white hover:bg-white/[0.1]"}`}
-                >
-                  {plan.cta}
-                </a>
-                <a
-                  href={BUY_CREDITS_HREF}
-                  className="mt-3 block rounded-xl border border-white/10 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-white/[0.06]"
-                >
-                  Buy credits
-                </a>
-              </article>
-            ))}
-          </div>
-
-          <h3 className="mt-16 text-2xl font-bold text-white">How your credit system works</h3>
-          <div className="mt-6 grid sm:grid-cols-2 gap-4">
-            {creditRules.map(([title, copy]) => (
-              <div data-reveal key={title} className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-6">
-                <h4 className="text-sm font-semibold text-white">{title}</h4>
-                <p className="mt-2 text-sm leading-6 text-[#8f95a8]">{copy}</p>
-              </div>
-            ))}
-          </div>
-          <p className="mt-8 text-center text-xs leading-6 text-[#8c909f]">
-            Prices exclude applicable taxes. Subscriptions are governed by our{" "}
-            <Link href="/pricing-terms" className="text-[#adc6ff] hover:underline">Pricing &amp; Billing Terms</Link>,{" "}
-            <Link href="/terms" className="text-[#adc6ff] hover:underline">Terms of Service</Link>, and{" "}
-            <Link href="/privacy" className="text-[#adc6ff] hover:underline">Privacy Policy</Link>.
-          </p>
+          <RestaurantPricing />
         </div>
       </section>
 
